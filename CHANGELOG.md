@@ -5,6 +5,15 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 **validation state**: `scaffolded` (signatures + KAT test, bodies are TODO),
 `implemented` (bodies written), or `KAT-verified` (its reference vector passes).
 
+## [1.0.5] - 2026-10-13
+
+### deps/whatsmeow-release — `implemented`
+
+- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.2.9`，同步依赖校验文件。
+- README 使用示例更新为 `meowcaller v1.0.5`，使用方主模块仍须显式配置 WhatsMeow 替换。
+- 模块测试、静态检查及依赖校验通过；独立音频模块无测试用例，仅完成编译、静态检查及依赖校验。
+- 本次仅发布依赖及文档更新，不修改通话逻辑、不包含呼入实验；未进行实机通话或实际账号数据库迁移验证。
+
 ## [1.0.4] - 2026-10-09
 
 ### deps/whatsmeow-release — `implemented`
@@ -51,12 +60,6 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 - 本次验证针对依赖与自动化回归；不将此前实机通话结果表述为新版本已重新实测，也不扩展群通话验证承诺。
 
 ## [Unreleased]
-
-### deps/whatsmeow — `implemented`
-
-- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.2.9`，同步依赖校验文件。
-- 四个模块的测试、静态检查及依赖校验通过；独立音频模块无测试用例，仅完成编译、静态检查及依赖校验。
-- 本次仅更新依赖，不修改通话逻辑、不包含呼入实验，也不创建新版本标签；未进行实机通话验证。
 
 ### docs/public-library-scope — `implemented`
 
