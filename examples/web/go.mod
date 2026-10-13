@@ -52,4 +52,4 @@ replace github.com/purpshell/meowcaller => ../..
 
 replace github.com/purpshell/meowcaller/audio/malgo => ../../audio/malgo
 
-replace go.mau.fi/whatsmeow => github.com/pcom-git/whatsmeow v1.2.8
+replace go.mau.fi/whatsmeow => github.com/pcom-git/whatsmeow v1.2.9

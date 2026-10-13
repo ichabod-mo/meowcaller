@@ -52,6 +52,12 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 
 ## [Unreleased]
 
+### deps/whatsmeow — `implemented`
+
+- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.2.9`，同步依赖校验文件。
+- 四个模块的测试、静态检查及依赖校验通过；独立音频模块无测试用例，仅完成编译、静态检查及依赖校验。
+- 本次仅更新依赖，不修改通话逻辑、不包含呼入实验，也不创建新版本标签；未进行实机通话验证。
+
 ### docs/public-library-scope — `implemented`
 
 - 公开文档仅保留通用依赖、API 和库级验证说明；下游项目的品牌、服务架构及内部联调记录不纳入公开发布内容。

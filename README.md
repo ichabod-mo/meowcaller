@@ -34,7 +34,8 @@ replace go.mau.fi/whatsmeow => github.com/pcom-git/whatsmeow v1.2.8
 ```
 
 依赖库内的 `replace` 不会传递到使用方，因此主模块必须保留上述配置；
-此版本要求 Go 1.26 或更新版本。仓库内独立示例模块也使用相同配置。
+此版本要求 Go 1.26 或更新版本。
+当前未发布的 main 及仓库内独立示例模块已将 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.2.9`；上述示例仍对应已发布的 `v1.0.4`。
 此版本保留外呼 offer 失败清理和视频 RTP 时间戳／SSRC 透传，不修改通话逻辑或迁移账号库。
 早期 Hypermeow 版本使用不同类型，不能与 pcom 的 `Client` 混用；
 本兼容版本不代表将已有 Hypermeow 账号库迁移到 pcom。
