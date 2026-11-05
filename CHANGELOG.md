@@ -61,6 +61,12 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 
 ## [Unreleased]
 
+### deps/root-whatsmeow — `implemented`
+
+- 根模块的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
+- 根模块测试、构建、静态检查和依赖校验通过；未修改编解码实现或 KAT 前置条件。
+- 本次仅更新依赖，不修改通话逻辑；未进行实机通话或实际账号数据库迁移验证。
+
 ### docs/public-library-scope — `implemented`
 
 - 公开文档仅保留通用依赖、API 和库级验证说明；下游项目的品牌、服务架构及内部联调记录不纳入公开发布内容。
