@@ -61,6 +61,11 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 
 ## [Unreleased]
 
+### deps/examples-web-whatsmeow — `implemented`
+
+- Web 示例的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
+- 示例测试、构建、静态检查和依赖校验通过；未进行实机通话或实际账号数据库迁移验证。
+
 ### deps/examples-cli-whatsmeow — `implemented`
 
 - CLI 示例的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
