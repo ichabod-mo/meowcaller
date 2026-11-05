@@ -61,6 +61,11 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 
 ## [Unreleased]
 
+### deps/audio-malgo-whatsmeow — `implemented`
+
+- 独立音频模块的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
+- 模块编译、静态检查和依赖校验通过；该模块没有测试用例，未进行音频设备实测。
+
 ### deps/root-whatsmeow — `implemented`
 
 - 根模块的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
