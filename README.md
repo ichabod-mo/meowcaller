@@ -17,26 +17,27 @@ There's a range of examples in the [examples](/examples/) directory.
 
 ### fork 兼容依赖
 
-`ichabod-mo/meowcaller v1.0.5` 使用规范路径 `go.mau.fi/whatsmeow`。
-该版本已与 `pcom-git/whatsmeow v1.2.9` 的 `Client` 和 JID 类型对齐。
+`ichabod-mo/meowcaller v1.0.6` 使用规范路径 `go.mau.fi/whatsmeow`。
+该版本已与 `pcom-git/whatsmeow v1.3.5` 的 `Client` 和 JID 类型对齐。
+该 WhatsMeow 版本的 SQL store 目标结构版本为 `20/8`，初始化／升级时由上游管理迁移。
 升级已有数据库前须单独验证迁移；库级回归测试不替代实际账号数据库的升级验证。
 业务代码仍导入 `github.com/purpshell/meowcaller`；在使用方主模块的
 `go.mod` 中配置：
 
 ```go
 require (
-    github.com/purpshell/meowcaller v1.0.5
+    github.com/purpshell/meowcaller v1.0.6
     go.mau.fi/whatsmeow v0.0.0-20261007111105-c386243a72ba
 )
 
-replace github.com/purpshell/meowcaller => github.com/ichabod-mo/meowcaller v1.0.5
-replace go.mau.fi/whatsmeow => github.com/pcom-git/whatsmeow v1.2.9
+replace github.com/purpshell/meowcaller => github.com/ichabod-mo/meowcaller v1.0.6
+replace go.mau.fi/whatsmeow => github.com/pcom-git/whatsmeow v1.3.5
 ```
 
 依赖库内的 `replace` 不会传递到使用方，因此主模块必须保留上述配置；
 此版本要求 Go 1.26 或更新版本。
-仓库内独立音频模块及 CLI／Web 示例也使用 `pcom-git/whatsmeow v1.2.9`。
-此版本保留外呼 offer 失败清理和视频 RTP 时间戳／SSRC 透传，不修改通话逻辑或迁移账号库。
+仓库内独立音频模块及 CLI／Web 示例也使用 `pcom-git/whatsmeow v1.3.5`。
+此版本保留外呼 offer 失败清理和视频 RTP 时间戳／SSRC 透传，本次未修改 meowcaller 的通话实现。
 早期 Hypermeow 版本使用不同类型，不能与 pcom 的 `Client` 混用；
 本兼容版本不代表将已有 Hypermeow 账号库迁移到 pcom。
 

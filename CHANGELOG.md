@@ -5,6 +5,16 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 **validation state**: `scaffolded` (signatures + KAT test, bodies are TODO),
 `implemented` (bodies written), or `KAT-verified` (its reference vector passes).
 
+## [1.0.6] - 2026-11-05
+
+### deps/whatsmeow-release — `implemented`
+
+- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.3.5`，同步依赖校验文件。
+- README 使用示例更新为 `meowcaller v1.0.6`，使用方主模块仍须显式配置 WhatsMeow 替换。
+- WhatsMeow v1.3.5 的 SQL store 目标结构版本为 `20/8`，初始化／升级时由上游管理迁移；已有数据库须单独验证升级路径。
+- 根模块及 CLI／Web 示例的测试、构建、静态检查和依赖校验通过；独立音频模块没有测试用例，编译、静态检查和依赖校验通过。
+- 本次仅更新依赖及文档，不修改通话逻辑、编解码实现或 KAT 前置条件；未进行实机通话、音频设备实测或实际账号数据库迁移验证。
+
 ## [1.0.5] - 2026-10-13
 
 ### deps/whatsmeow-release — `implemented`
@@ -60,27 +70,6 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 - 本次验证针对依赖与自动化回归；不将此前实机通话结果表述为新版本已重新实测，也不扩展群通话验证承诺。
 
 ## [Unreleased]
-
-### deps/examples-web-whatsmeow — `implemented`
-
-- Web 示例的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
-- 示例测试、构建、静态检查和依赖校验通过；未进行实机通话或实际账号数据库迁移验证。
-
-### deps/examples-cli-whatsmeow — `implemented`
-
-- CLI 示例的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
-- 示例测试、构建、静态检查和依赖校验通过；未进行实机通话或实际账号数据库迁移验证。
-
-### deps/audio-malgo-whatsmeow — `implemented`
-
-- 独立音频模块的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
-- 模块编译、静态检查和依赖校验通过；该模块没有测试用例，未进行音频设备实测。
-
-### deps/root-whatsmeow — `implemented`
-
-- 根模块的 WhatsMeow 替换更新为 `pcom-git/whatsmeow v1.3.5`，同步依赖声明和校验文件。
-- 根模块测试、构建、静态检查和依赖校验通过；未修改编解码实现或 KAT 前置条件。
-- 本次仅更新依赖，不修改通话逻辑；未进行实机通话或实际账号数据库迁移验证。
 
 ### docs/public-library-scope — `implemented`
 
