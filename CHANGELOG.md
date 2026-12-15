@@ -5,6 +5,70 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 **validation state**: `scaffolded` (signatures + KAT test, bodies are TODO),
 `implemented` (bodies written), or `KAT-verified` (its reference vector passes).
 
+## [1.0.6] - 2026-11-05
+
+### deps/whatsmeow-release — `implemented`
+
+- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.3.5`，同步依赖校验文件。
+- README 使用示例更新为 `meowcaller v1.0.6`，使用方主模块仍须显式配置 WhatsMeow 替换。
+- WhatsMeow v1.3.5 的 SQL store 目标结构版本为 `20/8`，初始化／升级时由上游管理迁移；已有数据库须单独验证升级路径。
+- 根模块及 CLI／Web 示例的测试、构建、静态检查和依赖校验通过；独立音频模块没有测试用例，编译、静态检查和依赖校验通过。
+- 本次仅更新依赖及文档，不修改通话逻辑、编解码实现或 KAT 前置条件；未进行实机通话、音频设备实测或实际账号数据库迁移验证。
+
+## [1.0.5] - 2026-10-13
+
+### deps/whatsmeow-release — `implemented`
+
+- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.2.9`，同步依赖校验文件。
+- README 使用示例更新为 `meowcaller v1.0.5`，使用方主模块仍须显式配置 WhatsMeow 替换。
+- 模块测试、静态检查及依赖校验通过；独立音频模块无测试用例，仅完成编译、静态检查及依赖校验。
+- 本次仅发布依赖及文档更新，不修改通话逻辑、不包含呼入实验；未进行实机通话或实际账号数据库迁移验证。
+
+## [1.0.4] - 2026-10-09
+
+### deps/whatsmeow-release — `implemented`
+
+- 根模块、独立音频模块及 CLI／Web 示例统一替换到 `pcom-git/whatsmeow v1.2.8`；示例模块补齐依赖整理所需的 PostgreSQL 驱动。
+- README 使用示例更新为 `meowcaller v1.0.4`，使用方主模块仍须显式配置 WhatsMeow 替换。
+- 依赖更新阶段的模块测试、构建、静态检查及依赖校验已通过；根模块及 CLI／Web 示例的竞态测试已通过。本次版本发布未重复执行测试，未进行实机通话验证。
+- WhatsMeow v1.2.8 SQL store v18→v19 迁移测试存在已知失败，升级已有数据库前须单独验证。
+
+## [1.0.3] - 2026-10-09
+
+### deps/root-whatsmeow — `implemented`
+
+- 将主模块的规范 WhatsMeow 导入对齐到 `pcom-git/whatsmeow v1.2.7`，移除旧版 util 强制替换；最低 Go 版本调整为 1.26。
+- 更新公开的使用方主模块替换示例；根模块测试、构建和静态检查通过。不包含新的实机通话验证。
+
+### deps/audio-malgo — `implemented`
+
+- 独立音频模块对齐相同的 WhatsMeow、util 与 Go 版本；模块编译、静态检查和依赖整理通过。
+
+### deps/examples-cli — `implemented`
+
+- CLI 示例模块对齐相同的依赖版本；测试、构建、静态检查和依赖整理通过。
+
+### deps/examples-web — `implemented`
+
+- Web 示例模块对齐相同的依赖版本；测试、构建、静态检查和依赖整理通过。
+
+## [1.0.2] - 2026-09-08
+
+### docs/compatibility-examples — `implemented`
+
+- 更新兼容依赖示例至 `v1.0.2`，保留使用方主模块的 `replace` 配置说明。
+- 本次仅修订文档，不改变依赖配置、API 或通话行为。
+
+## [1.0.1] - 2026-09-08
+
+### deps/pcom-whatsmeow-compat — `implemented`
+
+- 恢复 `go.mau.fi/whatsmeow` 规范导入，固定使用 `pcom-git/whatsmeow v1.1.7` 和兼容的 `go.mau.fi/util v0.9.10`，移除 Hypermeow 及其 Signal fork 依赖。
+- 根模块、CLI／Web 示例和 malgo 独立模块统一依赖配置；README 说明使用方主模块必须显式保留 `replace`。
+- 保留外呼 offer 失败清理、视频 RTP 时间戳／SSRC 透传，不改信令、媒体算法或账号库结构；`v1.0.0` 标签不变。
+- 根模块及 CLI／Web 示例的测试、race、vet、构建和依赖校验通过；malgo 独立模块编译与校验通过。
+- 本次验证针对依赖与自动化回归；不将此前实机通话结果表述为新版本已重新实测，也不扩展群通话验证承诺。
+
 ## [Unreleased]
 
 ### signaling/group — `implemented`
@@ -218,6 +282,22 @@ All notable changes to meowcaller, tracked per module. Format loosely follows
 - Added an opt-in end-to-end harness in its own module (`e2e/`). It pairs two
   linked devices against a Barback binary named by `BARBACK_BIN` and places a
   1:1 call that must carry audio both ways.
+
+### docs/public-library-scope — `implemented`
+
+- 公开文档仅保留通用依赖、API 和库级验证说明；下游项目的品牌、服务架构及内部联调记录不纳入公开发布内容。
+- 本次仅调整文档，不修改代码、依赖或已发布版本标签。
+
+### media/video-timestamp-sink — `implemented`
+
+- 新增可选 `VideoTimestampSink`，完整 H.264 访问单元携带原始 90 kHz RTP 时间戳和 SSRC，未实现该接口的接收端继续使用 `VideoSink`。
+- 回归测试覆盖零值、回绕边界、单次分发、旧接口回退和错误透传；不修改视频解密、重组、方向或信令。
+- 本功能不构成对画质或生产网络质量的保证，使用方仍需验证自己的媒体链路。
+
+### api/outgoing-offer-cleanup — `implemented`
+
+- 出站 offer 发送失败时，复用单通话结束流程删除登记、取消媒体并释放音频资源，保留原始错误链。发送成功的通话和其他通话不受影响。
+- 回归测试覆盖网络错误、上下文取消和超时，以及迟到 ACK／relay 和重复清理；本次不修改接听、拒接信令或 Whatsmeow 依赖。
 
 ### media/group-runtime — `KAT-verified`
 

@@ -6,7 +6,7 @@ import (
 	"os"
 	"sync"
 
-	"github.com/polymorfa/hypermeow/types"
+	"go.mau.fi/whatsmeow/types"
 )
 
 // Video in meowcaller is encoded H.264, carried as Annex-B access units (one frame's worth
@@ -24,6 +24,12 @@ type VideoSink interface {
 	WriteVideo(accessUnit []byte) error
 	// Close flushes and releases the sink. Safe to call more than once.
 	Close() error
+}
+
+// VideoTimestampSink 可选地接收每个完整 H.264 访问单元的原始 RTP 元数据。
+// timestamp 使用 90 kHz 时钟且零值合法；ssrc 用于识别媒体源切换。
+type VideoTimestampSink interface {
+	WriteVideoWithTimestamp(accessUnit []byte, timestamp uint32, ssrc uint32) error
 }
 
 // VideoOrientationSink receives display orientation discovered in RTP frame metadata.

@@ -3,9 +3,9 @@ package meowcaller
 import (
 	"net"
 
-	"github.com/polymorfa/hypermeow/types"
 	"github.com/purpshell/meowcaller/diag"
 	"github.com/rs/zerolog"
+	"go.mau.fi/whatsmeow/types"
 )
 
 // Option configures optional aspects of the client: the diagnostic logger,
